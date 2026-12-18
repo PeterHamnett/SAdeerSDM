@@ -1,0 +1,22 @@
+,full.name,merged.by.PA,merged.by.run,merged.by.algo,filtered.by,algo,metric.eval,cutoff,sensitivity,specificity,calibration,validation,evaluation
+,,,,,,,,,,,,,
+1,deer_EMmeanByROC_mergedData_mergedRun_mergedAlgo,mergedData,mergedRun,mergedAlgo,ROC,EMmean,ROC,406.5,98.602,96.656,0.997,NA,NA
+2,deer_EMmeanByROC_mergedData_mergedRun_mergedAlgo,mergedData,mergedRun,mergedAlgo,ROC,EMmean,TSS,412.0,98.538,96.696,0.952,NA,NA
+3,deer_EMmedianByROC_mergedData_mergedRun_mergedAlgo,mergedData,mergedRun,mergedAlgo,ROC,EMmedian,ROC,403.5,98.457,96.431,0.995,NA,NA
+4,deer_EMmedianByROC_mergedData_mergedRun_mergedAlgo,mergedData,mergedRun,mergedAlgo,ROC,EMmedian,TSS,403.0,98.462,96.423,0.949,NA,NA
+5,deer_EMcaByROC_mergedData_mergedRun_mergedAlgo,mergedData,mergedRun,mergedAlgo,ROC,EMca,ROC,237.5,98.974,96.123,0.996,NA,NA
+6,deer_EMcaByROC_mergedData_mergedRun_mergedAlgo,mergedData,mergedRun,mergedAlgo,ROC,EMca,TSS,237.0,98.974,96.123,0.951,NA,NA
+7,deer_EMwmeanByROC_mergedData_mergedRun_mergedAlgo,mergedData,mergedRun,mergedAlgo,ROC,EMwmean,ROC,406.5,98.602,96.656,0.997,NA,NA
+8,deer_EMwmeanByROC_mergedData_mergedRun_mergedAlgo,mergedData,mergedRun,mergedAlgo,ROC,EMwmean,TSS,409.0,98.546,96.674,0.952,NA,NA
+9,deer_EMmeanByTSS_mergedData_mergedRun_mergedAlgo,mergedData,mergedRun,mergedAlgo,TSS,EMmean,ROC,406.5,98.602,96.656,0.997,NA,NA
+10,deer_EMmeanByTSS_mergedData_mergedRun_mergedAlgo,mergedData,mergedRun,mergedAlgo,TSS,EMmean,TSS,412.0,98.538,96.696,0.952,NA,NA
+11,deer_EMmedianByTSS_mergedData_mergedRun_mergedAlgo,mergedData,mergedRun,mergedAlgo,TSS,EMmedian,ROC,403.5,98.457,96.431,0.995,NA,NA
+12,deer_EMmedianByTSS_mergedData_mergedRun_mergedAlgo,mergedData,mergedRun,mergedAlgo,TSS,EMmedian,TSS,403.0,98.462,96.423,0.949,NA,NA
+13,deer_EMcaByTSS_mergedData_mergedRun_mergedAlgo,mergedData,mergedRun,mergedAlgo,TSS,EMca,ROC,412.5,98.953,96.221,0.997,NA,NA
+14,deer_EMcaByTSS_mergedData_mergedRun_mergedAlgo,mergedData,mergedRun,mergedAlgo,TSS,EMca,TSS,408.0,98.953,96.221,0.952,NA,NA
+15,deer_EMwmeanByTSS_mergedData_mergedRun_mergedAlgo,mergedData,mergedRun,mergedAlgo,TSS,EMwmean,ROC,426.5,98.487,96.807,0.997,NA,NA
+16,deer_EMwmeanByTSS_mergedData_mergedRun_mergedAlgo,mergedData,mergedRun,mergedAlgo,TSS,EMwmean,TSS,422.0,98.513,96.759,0.953,NA,NA
+"
+",,,,,,,,,,,,,
+"Showing 1 to 16 of 16 entries, 13 total columns
+",,,,,,,,,,,,,

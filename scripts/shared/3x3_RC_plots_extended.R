@@ -26,12 +26,13 @@
 
 library(tidyverse)
 library(patchwork)
+source("scripts/config.R")
 
 # -----------------------------------------------------------------------------
 # 0.  Configuration
 # -----------------------------------------------------------------------------
-setwd("/Users/hamn0008/Documents/Local_R/Outputs_for_analysis/Response curve data")
-DATA_DIR <- "/Users/hamn0008/Documents/Local_R/Outputs_for_analysis/Response curve data"
+setwd(FIG_DIR)
+DATA_DIR <- RESULTS_CURVES
 
 MODEL_FILES <- list(
   "Model A" = file.path(DATA_DIR, "SA_curve_tab.csv"),
@@ -121,7 +122,7 @@ OUT_DPI    <- 300
 #     are used for this illustrative curve-shape figure.
 # -----------------------------------------------------------------------------
 
-EVAL_DIR <- "/Users/hamn0008/Documents/Local_R/Outputs_for_analysis/Model evaluations"
+EVAL_DIR <- RESULTS_EVAL
 
 EVAL_FILES <- list(
   "Model A" = file.path(EVAL_DIR, "SA_algos_evaluation.csv"),
@@ -864,8 +865,12 @@ message("Saved: ", OUT_FILE_RFGBM)
 # =============================================================================
 # FIGURE 2 (relabelled variant): same RF+GBM content as above, saved
 # separately (does not overwrite response_curves_3x3_RF_GBM.png) with:
-#   - column headers "1"/"2"/"3" instead of "a"/"b"/"c"
-#   - row labels "a"/"b"/"c" instead of "1st/2nd/3rd variable"
+#   - transposed layout: one ROW per model (A/B/C), with that model's 1st,
+#     2nd and 3rd most important variables running left to right
+#   - row labels "A"/"B"/"C" (match the model names), column headers "1"/"2"/"3"
+#     (variable rank) instead of "1st/2nd/3rd variable"
+#   - no x-axis titles (tick values stay) - the variable plotted in each
+#     panel is listed in the figure caption instead, e.g. panel A1
 #   - no legend (only one line per panel, so the "Model" key is redundant)
 # =============================================================================
 
@@ -876,7 +881,7 @@ OUT_FILE_RFGBM_V2 <- "response_curves_3x3_RF_GBM_v2.png"
 #     forced off and row labels swapped to letters.
 # -----------------------------------------------------------------------------
 
-row_labels_v2 <- c("a", "b", "c")
+row_labels_v2 <- c("A", "B", "C")   # one per model, i.e. per row
 
 rf_gbm_panels_v2 <- list()
 
@@ -890,8 +895,8 @@ for (mod in model_names) {
   for (rank in 1:3) {
     v <- vars[rank]
 
-    x_lab <- ifelse(!is.na(VAR_LABELS[v]), VAR_LABELS[v], v)
-    y_lab <- if (col_idx == 1) "Predicted suitability" else ""
+    x_lab <- NULL   # x-axis title omitted; variables are listed in the caption
+    y_lab <- if (rank == 1) "Predicted suitability" else ""   # leftmost panel of each row
 
     panel_key <- paste0(mod, "_rank", rank)
 
@@ -902,7 +907,7 @@ for (mod in model_names) {
         x_label         = x_lab,
         y_label         = y_lab,
         show_legend     = FALSE,
-        row_label       = row_labels_v2[rank],
+        row_label       = row_labels_v2[col_idx],
         row_label_style = "upright"
       )
     } else if (mod == "Model C" && v == "d2dfarm") {
@@ -930,25 +935,29 @@ for (mod in model_names) {
 # 13. Assemble 3x3 grid
 # -----------------------------------------------------------------------------
 
+# Row = model, column = variable rank. The row letter is carried by the
+# first (leftmost) panel of each row; Model A's is already applied inside
+# make_ci_broken_panel() above, so only B and C need tagging here.
 p_A1_rg_v2 <- rf_gbm_panels_v2[["Model A_rank1"]]
-p_A2_rg_v2 <- add_row_label_upright(rf_gbm_panels_v2[["Model A_rank2"]], row_labels_v2[2])
-p_A3_rg_v2 <- add_row_label_upright(rf_gbm_panels_v2[["Model A_rank3"]], row_labels_v2[3])
+p_A2_rg_v2 <- rf_gbm_panels_v2[["Model A_rank2"]]
+p_A3_rg_v2 <- rf_gbm_panels_v2[["Model A_rank3"]]
 
-p_B1_rg_v2 <- rf_gbm_panels_v2[["Model B_rank1"]]
+p_B1_rg_v2 <- add_row_label_upright(rf_gbm_panels_v2[["Model B_rank1"]], row_labels_v2[2])
 p_B2_rg_v2 <- rf_gbm_panels_v2[["Model B_rank2"]]
 p_B3_rg_v2 <- rf_gbm_panels_v2[["Model B_rank3"]]
 
-p_C1_rg_v2 <- rf_gbm_panels_v2[["Model C_rank1"]]
+p_C1_rg_v2 <- add_row_label_upright(rf_gbm_panels_v2[["Model C_rank1"]], row_labels_v2[3])
 p_C2_rg_v2 <- rf_gbm_panels_v2[["Model C_rank2"]]
 p_C3_rg_v2 <- rf_gbm_panels_v2[["Model C_rank3"]]
 
-row1_rg_v2 <- (p_A1_rg_v2 | p_B1_rg_v2 | p_C1_rg_v2)
-row2_rg_v2 <- (p_A2_rg_v2 | p_B2_rg_v2 | p_C2_rg_v2)
-row3_rg_v2 <- (p_A3_rg_v2 | p_B3_rg_v2 | p_C3_rg_v2)
+row1_rg_v2 <- (p_A1_rg_v2 | p_A2_rg_v2 | p_A3_rg_v2)
+row2_rg_v2 <- (p_B1_rg_v2 | p_B2_rg_v2 | p_B3_rg_v2)
+row3_rg_v2 <- (p_C1_rg_v2 | p_C2_rg_v2 | p_C3_rg_v2)
 
 pw_labelled_rg_v2 <- row1_rg_v2 / row2_rg_v2 / row3_rg_v2
 
-# Column headers "1"/"2"/"3", distinct from Figure 1's "a"/"b"/"c" col_titles
+# Column headers "1"/"2"/"3" = variable rank (1st/2nd/3rd most important),
+# distinct from Figure 1's col_titles
 col_titles_v2 <- wrap_elements(
   grid::textGrob("1", gp = grid::gpar(fontsize = 12, fontface = "bold"))
 ) + wrap_elements(

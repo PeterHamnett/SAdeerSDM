@@ -1,0 +1,17 @@
+.DS_Store
+.Rhistory
+.RData
+.RDataTmp
+.Rproj.user/
+
+# Inputs and run outputs are not published (they include deer location records)
+data/*
+!data/README.md
+maxent/
+outputs/
+scripts/sa_nofarm/inputs/
+scripts/sa_nofarm/maxent/
+scripts/sa_nofarm/outputs*/
+*.RData
+*.rds
+*.bak_*

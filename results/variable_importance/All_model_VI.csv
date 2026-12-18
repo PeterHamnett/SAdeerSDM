@@ -1,0 +1,232 @@
+﻿Model_extent_name,model_extent,algo,expl.var,expl.var.full,n_models,mean_VI,sd_VI,source,rel_VI,rel_VI_pct
+South Australia,A,ALL_unweighted,baresoil,bare soil (%),65,0.0507842,0.052007851,base_summary,0.07265745,7.265745049
+South Australia,A,EMwmeanByTSS_ensemble,baresoil,bare soil (%),1,0.0896925,5.87E-05,ensemble,0.07601375,7.601374972
+South Australia,A,GAM,baresoil,bare soil (%),13,0.126020615,0.043043198,base_algo,0.165828499,16.58284992
+South Australia,A,GBM,baresoil,bare soil (%),13,0.003415077,0.000441015,base_algo,0.016756189,1.675618888
+South Australia,A,GLM,baresoil,bare soil (%),13,0.024095038,0.005023433,base_algo,0.038345482,3.834548204
+South Australia,A,MAXENT,baresoil,bare soil (%),13,0.079745269,0.036166072,base_algo,0.063447382,6.344738168
+South Australia,A,RF,baresoil,bare soil (%),13,0.020645,0.003482938,base_algo,0.031969389,3.196938867
+South Australia,A,ALL_unweighted,d2dfarm,distance to deer farm (m),65,0.286558777,0.120318022,base_summary,0.409982438,40.99824384
+South Australia,A,EMwmeanByTSS_ensemble,d2dfarm,distance to deer farm (m),1,0.226593,0.001011163,ensemble,0.19203594,19.20359405
+South Australia,A,GAM,d2dfarm,distance to deer farm (m),13,0.381389231,0.034958049,base_algo,0.50186395,50.18639495
+South Australia,A,GBM,d2dfarm,distance to deer farm (m),13,0.076558846,0.016353994,base_algo,0.375638533,37.56385334
+South Australia,A,GLM,d2dfarm,distance to deer farm (m),13,0.392485308,0.033496537,base_algo,0.624611508,62.46115083
+South Australia,A,MAXENT,d2dfarm,distance to deer farm (m),13,0.327493577,0.044294552,base_algo,0.26056229,26.05622901
+South Australia,A,RF,d2dfarm,distance to deer farm (m),13,0.254866923,0.007618834,base_algo,0.394668914,39.46689137
+South Australia,A,ALL_unweighted,d2wood,distance to woodland (m),65,0.105395677,0.078222077,base_summary,0.150790623,15.07906234
+South Australia,A,EMwmeanByTSS_ensemble,d2wood,distance to woodland (m),1,0.1838385,0.000542351,ensemble,0.155801809,15.58018087
+South Australia,A,GAM,d2wood,distance to woodland (m),13,0.196665923,0.018785933,base_algo,0.258789522,25.87895224
+South Australia,A,GBM,d2wood,distance to woodland (m),13,0.007105538,0.000732628,base_algo,0.034863562,3.486356157
+South Australia,A,GLM,d2wood,distance to woodland (m),13,0.1584865,0.019417955,base_algo,0.252219611,25.22196115
+South Australia,A,MAXENT,d2wood,distance to woodland (m),13,0.125934923,0.063826034,base_algo,0.100197055,10.01970551
+South Australia,A,RF,d2wood,distance to woodland (m),13,0.0387855,0.004592519,base_algo,0.060060486,6.006048556
+South Australia,A,ALL_unweighted,elev,elevation (m above sea level),65,0.022426323,0.039050897,base_summary,0.032085559,3.208555926
+South Australia,A,EMwmeanByTSS_ensemble,elev,elevation (m above sea level),1,0.110602,0.000274357,ensemble,0.093734401,9.373440084
+South Australia,A,GAM,elev,elevation (m above sea level),13,0.002945538,0.000808582,base_algo,0.003875987,0.387598665
+South Australia,A,GBM,elev,elevation (m above sea level),13,0.002141808,0.001145157,base_algo,0.010508851,1.050885091
+South Australia,A,GLM,elev,elevation (m above sea level),13,0.002885231,0.000836932,base_algo,0.004591633,0.459163262
+South Australia,A,MAXENT,elev,elevation (m above sea level),13,0.093601115,0.034714072,base_algo,0.074471448,7.447144829
+South Australia,A,RF,elev,elevation (m above sea level),13,0.010557923,0.003781584,base_algo,0.016349254,1.634925388
+South Australia,A,ALL_unweighted,N,Nitrogen in topsoil (%)  ,65,0.014016677,0.028762982,base_summary,0.020053796,2.005379645
+South Australia,A,EMwmeanByTSS_ensemble,N,Nitrogen in topsoil (%)  ,1,0.034387,0.000186676,ensemble,0.029142736,2.914273559
+South Australia,A,GAM,N,Nitrogen in topsoil (%)  ,13,0.001453346,0.000575035,base_algo,0.001912435,0.191243481
+South Australia,A,GBM,N,Nitrogen in topsoil (%)  ,13,0.000485923,0.000116379,base_algo,0.002384198,0.238419779
+South Australia,A,GLM,N,Nitrogen in topsoil (%)  ,13,0.002040615,0.000543355,base_algo,0.003247489,0.324748934
+South Australia,A,MAXENT,N,Nitrogen in topsoil (%)  ,13,0.058870885,0.04065237,base_algo,0.046839186,4.683918585
+South Australia,A,RF,N,Nitrogen in topsoil (%)  ,13,0.007232615,0.002221911,base_algo,0.011199917,1.119991728
+South Australia,A,ALL_unweighted,P,Phosphorus in topsoil (%) ,65,0.014286038,0.026436324,base_summary,0.020439175,2.043917463
+South Australia,A,EMwmeanByTSS_ensemble,P,Phosphorus in topsoil (%) ,1,0.0114145,0.000119501,ensemble,0.009673707,0.967370679
+South Australia,A,GAM,P,Phosphorus in topsoil (%) ,13,0.002705231,0.0016719,base_algo,0.00355977,0.355976962
+South Australia,A,GBM,P,Phosphorus in topsoil (%) ,13,0.000166192,9.01E-05,base_algo,0.000815428,0.08154281
+South Australia,A,GLM,P,Phosphorus in topsoil (%) ,13,0.000687423,0.000282923,base_algo,0.001093983,0.109398328
+South Australia,A,MAXENT,P,Phosphorus in topsoil (%) ,13,0.057541962,0.033288671,base_algo,0.045781861,4.578186056
+South Australia,A,RF,P,Phosphorus in topsoil (%) ,13,0.010329385,0.00328197,base_algo,0.015995355,1.599535536
+South Australia,A,ALL_unweighted,p_wood,proportion woodland,65,0.057999308,0.0702467,base_summary,0.082980175,8.298017547
+South Australia,A,EMwmeanByTSS_ensemble,p_wood,proportion woodland,1,0.1448605,0.000955301,ensemble,0.122768234,12.27682336
+South Australia,A,GAM,p_wood,proportion woodland,13,0.002621654,0.001474119,base_algo,0.003449792,0.34497921
+South Australia,A,GBM,p_wood,proportion woodland,13,0.017602154,0.007163328,base_algo,0.086365555,8.636555523
+South Australia,A,GLM,p_wood,proportion woodland,13,0.01909,0.010448796,base_algo,0.030380331,3.038033134
+South Australia,A,MAXENT,p_wood,proportion woodland,13,0.181525731,0.052226529,base_algo,0.144426528,14.44265276
+South Australia,A,RF,p_wood,proportion woodland,13,0.069157,0.005667002,base_algo,0.107091645,10.70916451
+South Australia,A,ALL_unweighted,prcpCV,precipitation seasonality (coefficient of variation),65,0.025755723,0.029438377,base_summary,0.036848964,3.684896433
+South Australia,A,EMwmeanByTSS_ensemble,prcpCV,precipitation seasonality (coefficient of variation),1,0.0246415,0.000194454,ensemble,0.020883494,2.088349431
+South Australia,A,GAM,prcpCV,precipitation seasonality (coefficient of variation),13,0.000600192,0.000431706,base_algo,0.000789783,0.07897834
+South Australia,A,GBM,prcpCV,precipitation seasonality (coefficient of variation),13,0.002117731,0.000386216,base_algo,0.010390717,1.039071669
+South Australia,A,GLM,prcpCV,precipitation seasonality (coefficient of variation),13,0.017031192,0.007563911,base_algo,0.02710389,2.710389028
+South Australia,A,MAXENT,prcpCV,precipitation seasonality (coefficient of variation),13,0.075640462,0.020247662,base_algo,0.060181491,6.018149139
+South Australia,A,RF,prcpCV,precipitation seasonality (coefficient of variation),13,0.033389038,0.004706419,base_algo,0.051703906,5.170390642
+South Australia,A,ALL_unweighted,PrescottIndex,Prescott soil moisture index ,65,0.095004054,0.073030505,base_summary,0.135923227,13.59232269
+South Australia,A,EMwmeanByTSS_ensemble,PrescottIndex,Prescott soil moisture index ,1,0.1932865,0.000207182,ensemble,0.163808921,16.38089209
+South Australia,A,GAM,PrescottIndex,Prescott soil moisture index ,13,0.040855692,0.012736573,base_algo,0.053761348,5.376134785
+South Australia,A,GBM,PrescottIndex,Prescott soil moisture index ,13,0.093952769,0.036609462,base_algo,0.460982397,46.09823974
+South Australia,A,GLM,PrescottIndex,Prescott soil moisture index ,13,0.0073845,0.00260891,base_algo,0.011751889,1.175188878
+South Australia,A,MAXENT,PrescottIndex,Prescott soil moisture index ,13,0.142315462,0.053814982,base_algo,0.113229832,11.32298316
+South Australia,A,RF,PrescottIndex,Prescott soil moisture index ,13,0.190511846,0.015441687,base_algo,0.295013188,29.50131875
+South Australia,A,ALL_unweighted,TRI,terrain ruggedness index ,65,0.014694638,0.026243759,base_summary,0.021023763,2.102376264
+South Australia,A,EMwmeanByTSS_ensemble,TRI,terrain ruggedness index ,1,0.0239995,0.000270822,ensemble,0.020339404,2.033940392
+South Australia,A,GAM,TRI,terrain ruggedness index ,13,0.002566077,0.000907389,base_algo,0.003376659,0.337665932
+South Australia,A,GBM,TRI,terrain ruggedness index ,13,0.000243808,0.000550724,base_algo,0.001196251,0.119625058
+South Australia,A,GLM,TRI,terrain ruggedness index ,13,0.002924692,0.00110643,base_algo,0.004654433,0.465443276
+South Australia,A,MAXENT,TRI,terrain ruggedness index ,13,0.063487154,0.020824306,base_algo,0.050512008,5.051200806
+South Australia,A,RF,TRI,terrain ruggedness index ,13,0.004251462,0.00208199,base_algo,0.006583513,0.658351302
+South Australia,A,ALL_unweighted,wood_ed,woodland edge density (m ha⁻¹),65,0.012032369,0.022227566,base_summary,0.017214828,1.721482807
+South Australia,A,EMwmeanByTSS_ensemble,wood_ed,woodland edge density (m ha⁻¹),1,0.1366355,0.000823779,ensemble,0.115797605,11.57976052
+South Australia,A,GAM,wood_ed,woodland edge density (m ha⁻¹),13,0.002121962,0.000591691,base_algo,0.002792255,0.279225503
+South Australia,A,GBM,wood_ed,woodland edge density (m ha⁻¹),13,2.00E-05,2.17E-05,base_algo,9.83E-05,0.009831938
+South Australia,A,GLM,wood_ed,woodland edge density (m ha⁻¹),13,0.001256577,0.000378011,base_algo,0.00199975,0.199974978
+South Australia,A,MAXENT,wood_ed,woodland edge density (m ha⁻¹),13,0.050715962,0.024157091,base_algo,0.04035092,4.035091987
+South Australia,A,RF,wood_ed,woodland edge density (m ha⁻¹),13,0.006047308,0.001584059,base_algo,0.009364434,0.936443352
+Limestone Coast,B,ALL_unweighted,baresoil,bare soil (%),65,0.016165677,0.023220362,base_summary,0.022856404,2.285640441
+Limestone Coast,B,EMwmeanByTSS_ensemble,baresoil,bare soil (%),1,0.0065595,4.31E-05,ensemble,0.010726673,1.072667302
+Limestone Coast,B,GAM,baresoil,bare soil (%),13,0.007237115,0.001734398,base_algo,0.010573427,1.057342743
+Limestone Coast,B,GBM,baresoil,bare soil (%),13,0.000613231,0.000344531,base_algo,0.001147087,0.11470875
+Limestone Coast,B,GLM,baresoil,bare soil (%),13,0.003869462,0.001456833,base_algo,0.005209513,0.520951325
+Limestone Coast,B,MAXENT,baresoil,bare soil (%),13,0.007648846,0.002820677,base_algo,0.014519411,1.451941058
+Limestone Coast,B,RF,baresoil,bare soil (%),13,0.061459731,0.007011394,base_algo,0.058660137,5.866013736
+Limestone Coast,B,ALL_unweighted,d2dfarm,distance to deer farm (m),65,0.068852546,0.023723084,base_summary,0.097349566,9.734956641
+Limestone Coast,B,EMwmeanByTSS_ensemble,d2dfarm,distance to deer farm (m),1,0.0500515,4.45E-05,ensemble,0.081848628,8.184862791
+Limestone Coast,B,GAM,d2dfarm,distance to deer farm (m),13,0.049040269,0.003609743,base_algo,0.071647846,7.164784589
+Limestone Coast,B,GBM,d2dfarm,distance to deer farm (m),13,0.053771769,0.0035416,base_algo,0.100583544,10.05835441
+Limestone Coast,B,GLM,d2dfarm,distance to deer farm (m),13,0.063912538,0.007605365,base_algo,0.086046395,8.604639494
+Limestone Coast,B,MAXENT,d2dfarm,distance to deer farm (m),13,0.065464462,0.005648098,base_algo,0.124267815,12.42678145
+Limestone Coast,B,RF,d2dfarm,distance to deer farm (m),13,0.112073692,0.012327639,base_algo,0.106968548,10.69685484
+Limestone Coast,B,ALL_unweighted,d2woodland,distance to woodland (m),65,0.070738946,0.027521389,base_summary,0.100016719,10.00167186
+Limestone Coast,B,EMwmeanByTSS_ensemble,d2woodland,distance to woodland (m),1,0.0538805,0.00021991,ensemble,0.088110146,8.811014647
+Limestone Coast,B,GAM,d2woodland,distance to woodland (m),13,0.065706,0.006853572,base_algo,0.095996483,9.599648281
+Limestone Coast,B,GBM,d2woodland,distance to woodland (m),13,0.060599038,0.007228041,base_algo,0.113354389,11.33543892
+Limestone Coast,B,GLM,d2woodland,distance to woodland (m),13,0.048104654,0.005362724,base_algo,0.064764006,6.47640063
+Limestone Coast,B,MAXENT,d2woodland,distance to woodland (m),13,0.056895654,0.008054971,base_algo,0.108002088,10.80020884
+Limestone Coast,B,RF,d2woodland,distance to woodland (m),13,0.122389385,0.007431903,base_algo,0.116814344,11.68143437
+Limestone Coast,B,ALL_unweighted,elev,elevation (m above sea level),65,0.067138662,0.027140715,base_summary,0.094926331,9.492633106
+Limestone Coast,B,EMwmeanByTSS_ensemble,elev,elevation (m above sea level),1,0.0592475,0.000436285,ensemble,0.096886738,9.68867383
+Limestone Coast,B,GAM,elev,elevation (m above sea level),13,0.072392154,0.019237041,base_algo,0.105764955,10.57649553
+Limestone Coast,B,GBM,elev,elevation (m above sea level),13,0.061807462,0.002012884,base_algo,0.115614822,11.56148221
+Limestone Coast,B,GLM,elev,elevation (m above sea level),13,0.046258654,0.006500817,base_algo,0.062278709,6.227870922
+Limestone Coast,B,MAXENT,elev,elevation (m above sea level),13,0.046015577,0.011722663,base_algo,0.087348999,8.73489989
+Limestone Coast,B,RF,elev,elevation (m above sea level),13,0.109219462,0.020978867,base_algo,0.104244333,10.42443326
+Limestone Coast,B,ALL_unweighted,minT,mean minimum temperature of coldest month (°C),65,0.082098523,0.028952864,base_summary,0.116077851,11.60778515
+Limestone Coast,B,EMwmeanByTSS_ensemble,minT,mean minimum temperature of coldest month (°C),1,0.064446,0.000121622,ensemble,0.105387784,10.53877841
+Limestone Coast,B,GAM,minT,mean minimum temperature of coldest month (°C),13,0.072295885,0.010468383,base_algo,0.105624306,10.56243059
+Limestone Coast,B,GBM,minT,mean minimum temperature of coldest month (°C),13,0.046093538,0.005854419,base_algo,0.086220921,8.622092082
+Limestone Coast,B,GLM,minT,mean minimum temperature of coldest month (°C),13,0.117867115,0.014524498,base_algo,0.158686239,15.86862391
+Limestone Coast,B,MAXENT,minT,mean minimum temperature of coldest month (°C),13,0.069344385,0.011607548,base_algo,0.131632873,13.16328726
+Limestone Coast,B,RF,minT,mean minimum temperature of coldest month (°C),13,0.104891692,0.018645752,base_algo,0.1001137,10.01137005
+Limestone Coast,B,ALL_unweighted,nitrogen,Nitrogen in topsoil (%)  ,65,0.058547254,0.024709338,base_summary,0.082779071,8.277907056
+Limestone Coast,B,EMwmeanByTSS_ensemble,nitrogen,Nitrogen in topsoil (%)  ,1,0.055358,0.000254558,ensemble,0.090526285,9.052628481
+Limestone Coast,B,GAM,nitrogen,Nitrogen in topsoil (%)  ,13,0.041966962,0.003504428,base_algo,0.061313742,6.131374154
+Limestone Coast,B,GBM,nitrogen,Nitrogen in topsoil (%)  ,13,0.044618115,0.004532408,base_algo,0.083461047,8.34610473
+Limestone Coast,B,GLM,nitrogen,Nitrogen in topsoil (%)  ,13,0.087870192,0.004253485,base_algo,0.118300938,11.83009383
+Limestone Coast,B,MAXENT,nitrogen,Nitrogen in topsoil (%)  ,13,0.034826,0.006845844,base_algo,0.066108402,6.610840152
+Limestone Coast,B,RF,nitrogen,Nitrogen in topsoil (%)  ,13,0.083455,0.020912096,base_algo,0.079653485,7.965348533
+Limestone Coast,B,ALL_unweighted,p_wood,proportion woodland,65,0.161447462,0.051160309,base_summary,0.228268107,22.82681071
+Limestone Coast,B,EMwmeanByTSS_ensemble,p_wood,proportion woodland,1,0.1455665,0.000420729,ensemble,0.238043181,23.80431814
+Limestone Coast,B,GAM,p_wood,proportion woodland,13,0.149759,0.018407723,base_algo,0.218797937,21.87979373
+Limestone Coast,B,GBM,p_wood,proportion woodland,13,0.163516,0.005823174,base_algo,0.305867168,30.58671684
+Limestone Coast,B,GLM,p_wood,proportion woodland,13,0.233536,0.02007324,base_algo,0.314412968,31.44129677
+Limestone Coast,B,MAXENT,p_wood,proportion woodland,13,0.081730846,0.011160198,base_algo,0.155145454,15.51454544
+Limestone Coast,B,RF,p_wood,proportion woodland,13,0.178695462,0.008370218,base_algo,0.170555585,17.05555847
+Limestone Coast,B,ALL_unweighted,phosphorus,Phosphorus in topsoil (%) ,65,0.023228069,0.018525844,base_summary,0.032841813,3.284181333
+Limestone Coast,B,EMwmeanByTSS_ensemble,phosphorus,Phosphorus in topsoil (%) ,1,0.0142995,0.000201525,ensemble,0.023383804,2.338380378
+Limestone Coast,B,GAM,phosphorus,Phosphorus in topsoil (%) ,13,0.016855077,0.003220139,base_algo,0.024625272,2.46252717
+Limestone Coast,B,GBM,phosphorus,Phosphorus in topsoil (%) ,13,0.004009423,0.000977391,base_algo,0.007499883,0.749988309
+Limestone Coast,B,GLM,phosphorus,Phosphorus in topsoil (%) ,13,0.022646077,0.002746788,base_algo,0.030488748,3.048874799
+Limestone Coast,B,MAXENT,phosphorus,Phosphorus in topsoil (%) ,13,0.017154808,0.006740274,base_algo,0.032564088,3.256408761
+Limestone Coast,B,RF,phosphorus,Phosphorus in topsoil (%) ,13,0.055474962,0.012456245,base_algo,0.052947984,5.294798436
+Limestone Coast,B,ALL_unweighted,prcp,mean annual precipitation (mm),65,0.136615523,0.041645864,base_summary,0.193158607,19.31586075
+Limestone Coast,B,EMwmeanByTSS_ensemble,prcp,mean annual precipitation (mm),1,0.156354,0.00092631,ensemble,0.255683853,25.5683853
+Limestone Coast,B,GAM,prcp,mean annual precipitation (mm),13,0.196602308,0.018055307,base_algo,0.287236022,28.72360218
+Limestone Coast,B,GBM,prcp,mean annual precipitation (mm),13,0.098853538,0.011721261,base_algo,0.184911886,18.49118856
+Limestone Coast,B,GLM,prcp,mean annual precipitation (mm),13,0.108052731,0.012877938,base_algo,0.145472988,14.54729881
+Limestone Coast,B,MAXENT,prcp,mean annual precipitation (mm),13,0.125767846,0.035145278,base_algo,0.238738623,23.87386226
+Limestone Coast,B,RF,prcp,mean annual precipitation (mm),13,0.153801192,0.024723776,base_algo,0.146795291,14.67952911
+Limestone Coast,B,ALL_unweighted,TRI,terrain ruggedness index ,65,0.006101938,0.007318967,base_summary,0.008627438,0.862743786
+Limestone Coast,B,EMwmeanByTSS_ensemble,TRI,terrain ruggedness index ,1,0.0009,1.84E-05,ensemble,0.001471759,0.147175939
+Limestone Coast,B,GAM,TRI,terrain ruggedness index ,13,0.003068423,0.001472692,base_algo,0.004482967,0.44829669
+Limestone Coast,B,GBM,TRI,terrain ruggedness index ,13,1.04E-06,3.17E-06,base_algo,1.94E-06,0.000194251
+Limestone Coast,B,GLM,TRI,terrain ruggedness index ,13,0.001356654,0.001165429,base_algo,0.001826483,0.182648312
+Limestone Coast,B,MAXENT,TRI,terrain ruggedness index ,13,0.007397923,0.004642341,base_algo,0.014043096,1.404309623
+Limestone Coast,B,RF,TRI,terrain ruggedness index ,13,0.018685654,0.003544365,base_algo,0.017834491,1.78344911
+Limestone Coast,B,ALL_unweighted,wood_ED,woodland edge density (m ha⁻¹),65,0.016336615,0.017246226,base_summary,0.023098092,2.309809169
+Limestone Coast,B,EMwmeanByTSS_ensemble,wood_ED,woodland edge density (m ha⁻¹),1,0.00485,4.24E-05,ensemble,0.007931148,0.793114783
+Limestone Coast,B,GAM,wood_ED,woodland edge density (m ha⁻¹),13,0.009539385,0.003922129,base_algo,0.013937043,1.393704336
+Limestone Coast,B,GBM,wood_ED,woodland edge density (m ha⁻¹),13,0.000714923,0.000619936,base_algo,0.001337309,0.133730948
+Limestone Coast,B,GLM,wood_ED,woodland edge density (m ha⁻¹),13,0.009294269,0.003172722,base_algo,0.012513012,1.2513012
+Limestone Coast,B,MAXENT,wood_ED,woodland edge density (m ha⁻¹),13,0.014555077,0.00492391,base_algo,0.027629153,2.762915263
+Limestone Coast,B,RF,wood_ED,woodland edge density (m ha⁻¹),13,0.047579423,0.010352739,base_algo,0.045412101,4.541210087
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,ALL_unweighted,baresoil,bare soil (%),65,0.029266654,0.031765647,base_summary,0.045085681,4.50856813
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,EMwmeanByTSS_ensemble,baresoil,bare soil (%),1,0.042679,0.000179605,ensemble,0.069253174,6.925317431
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GAM,baresoil,bare soil (%),13,0.005982154,0.00160908,base_algo,0.011538602,1.153860164
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GBM,baresoil,bare soil (%),13,0.020347538,0.003733557,base_algo,0.045543764,4.554376415
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GLM,baresoil,bare soil (%),13,0.012780423,0.003233525,base_algo,0.02589237,2.589237007
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,MAXENT,baresoil,bare soil (%),13,0.018435346,0.013500357,base_algo,0.028896941,2.889694142
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,RF,baresoil,bare soil (%),13,0.088787808,0.015470099,base_algo,0.07728153,7.72815301
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,ALL_unweighted,d2dfarm,distance to deer farm (m),65,0.079578238,0.041880307,base_summary,0.122591367,12.25913668
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,EMwmeanByTSS_ensemble,d2dfarm,distance to deer farm (m),1,0.1202325,0.000286378,ensemble,0.195095534,19.50955336
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GAM,d2dfarm,distance to deer farm (m),13,0.033369385,0.005427493,base_algo,0.064364115,6.436411463
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GBM,d2dfarm,distance to deer farm (m),13,0.079690423,0.033662169,base_algo,0.17837056,17.83705602
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GLM,d2dfarm,distance to deer farm (m),13,0.115253615,0.037357407,base_algo,0.233496907,23.34969072
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,MAXENT,d2dfarm,distance to deer farm (m),13,0.052615538,0.022480805,base_algo,0.082473533,8.247353319
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,RF,d2dfarm,distance to deer farm (m),13,0.116962231,0.017242177,base_algo,0.101804745,10.18047454
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,ALL_unweighted,d2woodland,distance to woodland (m),65,0.055416523,0.030820584,base_summary,0.085369913,8.536991319
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,EMwmeanByTSS_ensemble,d2woodland,distance to woodland (m),1,0.0743115,0.000307591,ensemble,0.120581721,12.05817208
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GAM,d2woodland,distance to woodland (m),13,0.064129231,0.011522995,base_algo,0.123694854,12.36948541
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GBM,d2woodland,distance to woodland (m),13,0.023565769,0.013308625,base_algo,0.052747109,5.274710933
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GLM,d2woodland,distance to woodland (m),13,0.064416885,0.011054028,base_algo,0.130504742,13.05047419
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,MAXENT,d2woodland,distance to woodland (m),13,0.028822346,0.022994343,base_algo,0.045178303,4.517830268
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,RF,d2woodland,distance to woodland (m),13,0.096148385,0.016517098,base_algo,0.083688228,8.368822784
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,ALL_unweighted,maxT,mean maximum temperature of hottest month (°C) ,65,0.150625231,0.072980938,base_summary,0.232040232,23.20402321
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,EMwmeanByTSS_ensemble,maxT,mean maximum temperature of hottest month (°C) ,1,0.0953255,0.000795495,ensemble,0.154680135,15.46801347
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GAM,maxT,mean maximum temperature of hottest month (°C) ,13,0.135488654,0.020545461,base_algo,0.261335573,26.1335573
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GBM,maxT,mean maximum temperature of hottest month (°C) ,13,0.097474,0.008978249,base_algo,0.218175426,21.81754257
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GLM,maxT,mean maximum temperature of hottest month (°C) ,13,0.090090115,0.019446976,base_algo,0.182517167,18.25171665
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,MAXENT,maxT,mean maximum temperature of hottest month (°C) ,13,0.265780885,0.074587449,base_algo,0.416604852,41.66048519
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,RF,maxT,mean maximum temperature of hottest month (°C) ,13,0.1642925,0.010746281,base_algo,0.143001343,14.30013435
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,ALL_unweighted,minT,mean minimum temperature of coldest month (°C),65,0.030899608,0.031169285,base_summary,0.047601269,4.760126908
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,EMwmeanByTSS_ensemble,minT,mean minimum temperature of coldest month (°C),1,0.0065545,2.33E-05,ensemble,0.010635674,1.063567401
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GAM,minT,mean minimum temperature of coldest month (°C),13,0.014345385,0.007510838,base_algo,0.027669913,2.766991332
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GBM,minT,mean minimum temperature of coldest month (°C),13,0.027207,0.017583143,base_algo,0.060897253,6.089725268
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GLM,minT,mean minimum temperature of coldest month (°C),13,0.004515346,0.001626873,base_algo,0.00914782,0.91478203
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,MAXENT,minT,mean minimum temperature of coldest month (°C),13,0.021155885,0.013214435,base_algo,0.033161317,3.316131704
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,RF,minT,mean minimum temperature of coldest month (°C),13,0.087274423,0.0051971,base_algo,0.07596427,7.596426952
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,ALL_unweighted,nitrogen,Nitrogen in topsoil (%)  ,65,0.023599815,0.028988095,base_summary,0.036355839,3.635583899
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,EMwmeanByTSS_ensemble,nitrogen,Nitrogen in topsoil (%)  ,1,0.005871,4.24E-06,ensemble,0.009526591,0.952659121
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GAM,nitrogen,Nitrogen in topsoil (%)  ,13,0.022186154,0.008411545,base_algo,0.042793482,4.279348169
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GBM,nitrogen,Nitrogen in topsoil (%)  ,13,0.001680308,0.000781787,base_algo,0.003761022,0.376102187
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GLM,nitrogen,Nitrogen in topsoil (%)  ,13,0.005038346,0.001395496,base_algo,0.010207387,1.02073869
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,MAXENT,nitrogen,Nitrogen in topsoil (%)  ,13,0.010450731,0.00523434,base_algo,0.016381258,1.638125763
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,RF,nitrogen,Nitrogen in topsoil (%)  ,13,0.078643538,0.003928217,base_algo,0.068451887,6.845188706
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,ALL_unweighted,p_wood,proportion woodland,65,0.148385862,0.039238198,base_summary,0.228590453,22.85904531
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,EMwmeanByTSS_ensemble,p_wood,proportion woodland,1,0.1184545,0.000369817,ensemble,0.192210458,19.2210458
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GAM,p_wood,proportion woodland,13,0.140568231,0.014148115,base_algo,0.271133251,27.11332505
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GBM,p_wood,proportion woodland,13,0.105929654,0.01469892,base_algo,0.237101661,23.71016612
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GLM,p_wood,proportion woodland,13,0.187727615,0.012676144,base_algo,0.380324881,38.03248813
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,MAXENT,p_wood,proportion woodland,13,0.176204577,0.051948313,base_algo,0.276196243,27.61962425
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,RF,p_wood,proportion woodland,13,0.131499231,0.009636285,base_algo,0.114457852,11.44578521
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,ALL_unweighted,phosphorus,Phosphorus in topsoil (%) ,65,0.016527923,0.019649984,base_summary,0.025461492,2.546149199
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,EMwmeanByTSS_ensemble,phosphorus,Phosphorus in topsoil (%) ,1,0.0066055,0.000109602,ensemble,0.010718429,1.071842927
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GAM,phosphorus,Phosphorus in topsoil (%) ,13,0.004213692,0.000974812,base_algo,0.008127527,0.812752701
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GBM,phosphorus,Phosphorus in topsoil (%) ,13,0.002949885,0.000759556,base_algo,0.006602708,0.660270772
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GLM,phosphorus,Phosphorus in topsoil (%) ,13,0.004593346,0.000937133,base_algo,0.009305844,0.930584361
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,MAXENT,phosphorus,Phosphorus in topsoil (%) ,13,0.018085269,0.008485778,base_algo,0.028348205,2.834820465
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,RF,phosphorus,Phosphorus in topsoil (%) ,13,0.052797423,0.006234449,base_algo,0.045955247,4.595524709
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,ALL_unweighted,prescott,Prescott soil moisture index ,65,0.075617715,0.058564902,base_summary,0.116490127,11.64901268
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,EMwmeanByTSS_ensemble,prescott,Prescott soil moisture index ,1,0.1163175,0.000680944,ensemble,0.18874285,18.87428502
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GAM,prescott,Prescott soil moisture index ,13,0.091779038,0.016539606,base_algo,0.177026835,17.70268352
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GBM,prescott,Prescott soil moisture index ,13,0.081154269,0.010641567,base_algo,0.181647078,18.16470776
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GLM,prescott,Prescott soil moisture index ,13,0.004551577,0.001964723,base_algo,0.009221222,0.922122166
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,MAXENT,prescott,Prescott soil moisture index ,13,0.033708808,0.012338016,base_algo,0.052837708,5.283770824
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,RF,prescott,Prescott soil moisture index ,13,0.166894885,0.032150801,base_algo,0.145266477,14.52664773
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,ALL_unweighted,TRI,terrain ruggedness index ,65,0.016675823,0.028947194,base_summary,0.025689334,2.568933396
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,EMwmeanByTSS_ensemble,TRI,terrain ruggedness index ,1,0.0049985,3.54E-06,ensemble,0.008110827,0.811082715
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GAM,TRI,terrain ruggedness index ,13,0.001468692,0.00048442,base_algo,0.002832869,0.283286855
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GBM,TRI,terrain ruggedness index ,13,0.002848692,0.00236394,base_algo,0.00637621,0.637620963
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GLM,TRI,terrain ruggedness index ,13,0.001479885,0.000859689,base_algo,0.002998157,0.299815741
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,MAXENT,TRI,terrain ruggedness index ,13,0.003687231,0.002935767,base_algo,0.005779641,0.577964149
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,RF,TRI,terrain ruggedness index ,13,0.073894615,0.004054401,base_algo,0.064318391,6.431839113
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,ALL_unweighted,wood_ED,woodland edge density (m ha⁻¹),65,0.022540723,0.03615958,base_summary,0.034724293,3.472429278
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,EMwmeanByTSS_ensemble,wood_ED,woodland edge density (m ha⁻¹),1,0.024925,2.12E-05,ensemble,0.040444607,4.044460671
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GAM,wood_ED,woodland edge density (m ha⁻¹),13,0.004916423,0.001568706,base_algo,0.00948298,0.948298035
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GBM,wood_ED,woodland edge density (m ha⁻¹),13,0.003921385,0.00071951,base_algo,0.00877721,0.87772099
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,GLM,wood_ED,woodland edge density (m ha⁻¹),13,0.003150885,0.000845377,base_algo,0.006383503,0.638350311
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,MAXENT,wood_ED,woodland edge density (m ha⁻¹),13,0.009022154,0.003694249,base_algo,0.014141999,1.414199923
+"Green Adelaide, Hills and Fleurieu, Northern and Yorke",C,RF,wood_ED,woodland edge density (m ha⁻¹),13,0.091692769,0.021406076,base_algo,0.079810029,7.981002898

@@ -3,8 +3,9 @@ library(dplyr)
 library(tidyr)
 library(flextable)
 library(officer)
+source("scripts/config.R")
 
-vi_all <- read_csv("/Users/hamn0008/Documents/Local_R/Outputs_for_analysis/All_model_VI.csv")
+vi_all <- read_csv(file.path(RESULTS_VI, "All_model_VI.csv"))
 
 extent_labels <- c(A = "Model A (SA)", B = "Model B (LC)", C = "Model C (GAHFNY)")
 algo_order <- c("EMwmeanByTSS_ensemble", "RF", "GBM", "GLM", "GAM", "MAXENT", "ALL_unweighted")
@@ -41,5 +42,5 @@ ft <- vi_wide %>%
   autofit()
 
 # save as a standalone Word document
-save_as_docx(ft, path = "/Users/hamn0008/Documents/Local_R/Outputs_for_analysis/Supplementary_VI_table.docx")
+save_as_docx(ft, path = file.path(FIG_DIR, "Supplementary_VI_table.docx"))
 ft

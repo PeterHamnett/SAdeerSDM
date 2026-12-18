@@ -3,14 +3,11 @@
 # rater, these regional SDMs focus on woodland cover, terrain ruggedness and distance to deer farms.
 
 rm(list = ls())
+source("scripts/config.R")
 gc()
 
-if (!requireNamespace("mgcv", quietly = TRUE)) install.packages("mgcv")
 
 # libraries
-install.packages(c("gam", "xgboost","mda"))
-install.packages("sf", type = "binary")
-install.packages("terra", type = "binary")
 
 library(terra)
 library(predicts)
@@ -39,7 +36,7 @@ library(purrr)
 library(stringr)
 getwd()
 
-setwd('/Users/hamn0008/Documents/Local_R/DeerSDM_local_regional/GIS')
+setwd(DATA_REG)
 
 ## Import deer presence records
 datOrig <- read.csv("AllDeerPresence.csv", sep=",", header=T) # this is the most recent consolidated list of deer presence records to Feb 2026
@@ -59,7 +56,7 @@ dat <- datOrig[-which(is.na(datOrig$lat) == T),]
 # mlr_bbox <- c(xmin = 138.05, xmax = 139.5, ymin = -35.7, ymax = -34.45)
 
 # replaced arbitrary rectangle with outline of Green Adelaide, Hills and Fleurieu, and Northern and Yorke Landscape regions.
-mlr_shp <- vect('/Users/hamn0008/Documents/Local_R/GIS_raw/gahfny_shp.shp')
+mlr_shp <- vect('gahfny_shp.shp')
 
 # define CRS for all layers
 crsUse <- "EPSG:4326"
@@ -86,8 +83,6 @@ min.lon <- floor(min(mlr_occur$lon, na.rm=T))
 # store boundaries in a single extent object
 mlr_geogr.extent <- ext(x = c(min.lon, max.lon, min.lat, max.lat))
 
-SAshp <- vect("sa.shp")
-mlr_shp <- crop(SAshp, mlr_bbox)
 plot(mlr_shp)
 
 # load independent variables
@@ -321,8 +316,7 @@ deerPresOnlyXY <- pres.dat[, c('lon', 'lat')]
 # studied species
 RespName <- 'deer'
 # set directory for all model outputs
-# setwd('/Users/hamn0008/Library/CloudStorage/OneDrive-Flinders/Documents/PhD/R project/Deer SDM/Outputs/SA Deer SDM') 
-setwd('/Users/hamn0008/Documents/Local_R/DeerSDM_local_regional/MtLoftyRanges/outputs')
+setwd(OUT_MLR)
 
 ######
 # format BIOMOD data
@@ -370,6 +364,9 @@ user.GLM <- list('_allData_allRun' = list(type = 'quadratic',
                                           family = 'binomial',
                                           control = glm.control(epsilon = 1e-08, maxit = 1000, trace = FALSE)))
 
+# AS FITTED: these settings are filed under GAM.binary.mgcv.bam (below), so they
+# were not applied to the GAMs that were run. Those used the mgcv defaults:
+# s() smooths, k = 10, UBRE smoothness selection, gamma = 1, select = FALSE.
 user.GAM.mgcv_fast <- list('_allData_allRun' = list(type = 's_smoother',   # thin-plate splines per predictor
                                                     k = 4,                 # basis size per predictor (fast/stable)
                                                     interaction.level = 1, # additive only
@@ -380,7 +377,7 @@ user.GAM.mgcv_fast <- list('_allData_allRun' = list(type = 's_smoother',   # thi
                                                     gamma = 1.4 ))           # extra penalty reduces overfit
 
 
-maxent.dir <- "/Users/hamn0008/Documents/Local_R/DeerSDM_local_regional/MtLoftyRanges/outputs/maxent" 
+maxent.dir <- MAXENT_DIR 
 stopifnot(file.exists(file.path(maxent.dir, 'maxent.jar')))
 
 user.MAXENT <- list('_allData_allRun' = list(path_to_maxent.jar = maxent.dir,
@@ -457,7 +454,7 @@ get_built_models(mlr_BiomodModelOut)
 #create Variable Importance Plots and response plots for individual models
 
 # Outputs folder 
-out_dir <- "/Users/hamn0008/Documents/Local_R/DeerSDM_local_regional/MtLoftyRanges"
+out_dir <- file.path(OUT_MLR, "reports")
 if (!dir.exists(out_dir)) dir.create(out_dir, recursive = TRUE)
 
 # Inputs 
@@ -621,7 +618,7 @@ rank_sensitivity_first
 plot(myBiomodEnsembleProj$deer_EMwmeanByTSS_mergedData_mergedRun_mergedAlgo)
 plot(mlr_shp, add=T)
 # 
-setwd('/Users/hamn0008/Documents/Local_R/DeerSDM_local_regional/MtLoftyRanges/outputs')
+setwd(OUT_MLR)
 writeRaster(myBiomodEnsembleProj$deer_EMwmeanByTSS_mergedData_mergedRun_mergedAlgo,
             "EMwmean_by_TSS_balanced.tif", overwrite=T)
 # 
@@ -632,7 +629,7 @@ plot(myBiomodEnsembleProj$deer_EMmedianByAUCroc_mergedData_mergedRun_mergedAlgo)
 plot(mlr_shp, add=T)
 # 
 # 
-setwd('/Users/hamn0008/Documents/Local_R/DeerSDM_local_regional/MtLoftyRanges/outputs') # local option to avoid cloud dramas
+setwd(OUT_MLR) # local option to avoid cloud dramas
 writeRaster(myBiomodEnsembleProj$deer_EMmedianByAUCroc_mergedData_mergedRun_mergedAlgo,
             "EMmedianByAUCroc_sensitive.tif", overwrite=T)
 

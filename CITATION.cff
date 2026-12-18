@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "SAdeerSDM: species distribution models for feral deer in South Australia"
+type: software
+authors:
+  - family-names: "Hamnett"
+    given-names: "Peter W."
+    affiliation: "Flinders University"
+    orcid: "https://orcid.org/0000-0003-4872-9514"
+  - family-names: "Saltré"
+    given-names: "Frédérik"
+    orcid: "https://orcid.org/0000-0002-5040-3911"
+  - family-names: "Page"
+    given-names: "Brad"
+    orcid: "https://orcid.org/0000-0002-2701-7211"
+  - family-names: "Tarran"
+    given-names: "Myall"
+    orcid: "https://orcid.org/0000-0003-2326-0772"
+  - family-names: "Doherty"
+    given-names: "Seamus"
+    orcid: "https://orcid.org/0000-0002-1826-7569"
+  - family-names: "Bradshaw"
+    given-names: "Corey J. A."
+    orcid: "https://orcid.org/0000-0002-5328-7741"
+repository-code: "https://github.com/PeterHamnett/SAdeerSDM"
+license: MIT
+abstract: "R code for species distribution models (biomod2) predicting feral deer habitat suitability in South Australia at statewide and landscape-region extents, including a sensitivity analysis omitting distance to deer farms."
+keywords:
+  - "feral deer"
+  - "species distribution model"
+  - "biomod2"
+  - "South Australia"

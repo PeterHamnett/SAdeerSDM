@@ -20,8 +20,9 @@
 library(biomod2)
 library(terra)
 library(dplyr)
+source("scripts/config.R")
 
-setwd("/Users/hamn0008/Documents/Local_R/DeerSDM_local/outputs")
+setwd(OUT_SA)
 
 # ---- load the already-patched models.out object (data.type + MAXENT args fixed
 #      in SA VIs.R; reused as-is here) ----
@@ -47,7 +48,7 @@ cat("em.computed:\n")
 print(BiomodEM_ci@em.computed)
 
 # ---- response curves for the ensemble - same settings as "Recover SA RC data.R" ----
-SA_expl_vars <- rast("/Users/hamn0008/Documents/Local_R/DeerSDM_local/SDM_250m/envVars.tif")
+SA_expl_vars <- rast(file.path(DATA_SA, "SDM_250m", "envVars.tif"))
 
 SA_ENS_curve <- bm_PlotResponseCurves(
   bm.out        = BiomodEM_ci,
@@ -62,7 +63,8 @@ cat("New table pred.name levels:\n")
 print(unique(new_tab$pred.name))
 
 # ---- sanity check: new EMwmeanByTSS point estimate should match the old one ----
-out_path <- "/Users/hamn0008/Documents/Local_R/Outputs_for_analysis/Response curve data/SA_ENS_curve_tab.csv"
+out_path <- file.path(RESULTS_CURVES, "SA_ENS_curve_tab.csv")
+if (file.exists(out_path)) {   # compare with, and back up, an existing table
 old_tab  <- read.csv(out_path)
 
 new_wmean <- new_tab %>%
@@ -82,8 +84,8 @@ cat("\nEMwmeanByTSS point-estimate check (new rerun vs currently-used file):\n")
 print(check %>% group_by(expl.name) %>%
         summarise(mean_abs_diff = mean(abs(diff)), max_abs_diff = max(abs(diff)), n = n()))
 
-# ---- back up the old file, then write the new one ----
 file.copy(out_path, paste0(out_path, ".bak_", format(Sys.time(), "%Y%m%d_%H%M%S")))
+}
 write.csv(new_tab, out_path, row.names = FALSE)
 cat("\nWrote:", out_path, "\n")
 

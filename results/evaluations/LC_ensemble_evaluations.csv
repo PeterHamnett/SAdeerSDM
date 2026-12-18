@@ -1,0 +1,17 @@
+"","full.name","merged.by.PA","merged.by.run","merged.by.algo","filtered.by","algo","metric.eval","cutoff","sensitivity","specificity","calibration","validation","evaluation"
+"1","deer_EMmeanByAUCroc_mergedData_mergedRun_mergedAlgo","mergedData","mergedRun","mergedAlgo","AUCroc","EMmean","AUCroc",473.5,91.785,89.381,0.964,NA,NA
+"2","deer_EMmeanByAUCroc_mergedData_mergedRun_mergedAlgo","mergedData","mergedRun","mergedAlgo","AUCroc","EMmean","TSS",447,92.702,88.548,0.812,NA,NA
+"3","deer_EMmedianByAUCroc_mergedData_mergedRun_mergedAlgo","mergedData","mergedRun","mergedAlgo","AUCroc","EMmedian","AUCroc",519.5,91.064,89.162,0.958,NA,NA
+"4","deer_EMmedianByAUCroc_mergedData_mergedRun_mergedAlgo","mergedData","mergedRun","mergedAlgo","AUCroc","EMmedian","TSS",489,91.857,88.417,0.803,NA,NA
+"5","deer_EMcaByAUCroc_mergedData_mergedRun_mergedAlgo","mergedData","mergedRun","mergedAlgo","AUCroc","EMca","AUCroc",612.5,90.237,89.683,0.974,NA,NA
+"6","deer_EMcaByAUCroc_mergedData_mergedRun_mergedAlgo","mergedData","mergedRun","mergedAlgo","AUCroc","EMca","TSS",111,98.888,82.63,0.815,NA,NA
+"7","deer_EMwmeanByAUCroc_mergedData_mergedRun_mergedAlgo","mergedData","mergedRun","mergedAlgo","AUCroc","EMwmean","AUCroc",480.5,91.75,89.493,0.965,NA,NA
+"8","deer_EMwmeanByAUCroc_mergedData_mergedRun_mergedAlgo","mergedData","mergedRun","mergedAlgo","AUCroc","EMwmean","TSS",451,92.729,88.574,0.813,NA,NA
+"9","deer_EMmeanByTSS_mergedData_mergedRun_mergedAlgo","mergedData","mergedRun","mergedAlgo","TSS","EMmean","AUCroc",473.5,91.785,89.381,0.964,NA,NA
+"10","deer_EMmeanByTSS_mergedData_mergedRun_mergedAlgo","mergedData","mergedRun","mergedAlgo","TSS","EMmean","TSS",447,92.702,88.548,0.812,NA,NA
+"11","deer_EMmedianByTSS_mergedData_mergedRun_mergedAlgo","mergedData","mergedRun","mergedAlgo","TSS","EMmedian","AUCroc",519.5,91.064,89.162,0.958,NA,NA
+"12","deer_EMmedianByTSS_mergedData_mergedRun_mergedAlgo","mergedData","mergedRun","mergedAlgo","TSS","EMmedian","TSS",489,91.857,88.417,0.803,NA,NA
+"13","deer_EMcaByTSS_mergedData_mergedRun_mergedAlgo","mergedData","mergedRun","mergedAlgo","TSS","EMca","AUCroc",787.5,89.151,91.299,0.974,NA,NA
+"14","deer_EMcaByTSS_mergedData_mergedRun_mergedAlgo","mergedData","mergedRun","mergedAlgo","TSS","EMca","TSS",788,89.151,91.299,0.804,NA,NA
+"15","deer_EMwmeanByTSS_mergedData_mergedRun_mergedAlgo","mergedData","mergedRun","mergedAlgo","TSS","EMwmean","AUCroc",481.5,91.732,89.63,0.965,NA,NA
+"16","deer_EMwmeanByTSS_mergedData_mergedRun_mergedAlgo","mergedData","mergedRun","mergedAlgo","TSS","EMwmean","TSS",426,93.539,87.953,0.815,NA,NA

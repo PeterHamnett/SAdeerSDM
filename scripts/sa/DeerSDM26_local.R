@@ -5,14 +5,11 @@
 ## remove everything
 
 rm(list = ls())
+source("scripts/config.R")
 gc()
 
-if (!requireNamespace("mgcv", quietly = TRUE)) install.packages("mgcv")
 
 # libraries
-install.packages(c("gam", "xgboost","mda"))
-install.packages("sf", type = "binary")
-install.packages("terra", type = "binary")
 
 library(terra)
 library(predicts)
@@ -39,7 +36,7 @@ library(mda)
 getwd()
 
 ## Import deer presence records
-setwd('/Users/hamn0008/Documents/Local_R/DeerSDM_local')
+setwd(DATA_SA)
 datOrig <- read.csv("AllDeerPresence.csv", sep=",", header=T) # this is the most recent consolidated list of deer presence records to Feb 2026
 head(datOrig)
 dim(datOrig)
@@ -148,10 +145,10 @@ geogr.extent <- ext(x = c(min.lon, max.lon, min.lat, max.lat))
       res(d2dfarm.rsmp)
   
 # climatic variables
-  maxtemp <- rast('/Users/hamn0008/Documents/Local_R/GIS_raw/Clim_maxann.tif')
-  mintemp <- rast('/Users/hamn0008/Documents/Local_R/GIS_raw/Clim_minann.tif')
-  prcp <- rast('/Users/hamn0008/Documents/Local_R/GIS_raw/Clim_rainan.tif')
-  prcpCV <- rast('/Users/hamn0008/Documents/Local_R/GIS_raw/Clim_prcpCV.tif')
+  maxtemp <- rast('Clim_maxann.tif')
+  mintemp <- rast('Clim_minann.tif')
+  prcp <- rast('Clim_rainan.tif')
+  prcpCV <- rast('Clim_prcpCV.tif')
   
   
   bioclim<- c(maxtemp, mintemp, prcp, prcpCV)
@@ -167,7 +164,7 @@ geogr.extent <- ext(x = c(min.lon, max.lon, min.lat, max.lat))
   
 
   #elevation: create a raster layer using AusElevation.tif, and crop to SA geographic extent
-  dem_path <- file.path('/Users/hamn0008/Documents/Local_R/GIS_raw/3secSRTM_DEM/DEM_ESRI_GRID_16bit_Integer/dem3s_int')
+  dem_path <- file.path('3secSRTM_DEM/DEM_ESRI_GRID_16bit_Integer/dem3s_int')
   elev <- rast(dem_path)
   plot(elev)
   elev <- resample(elev, lc_sidi, method = "bilinear")
@@ -374,8 +371,7 @@ deerPresOnlyXY <- pres.dat[, c('lon', 'lat')]
 # studied species
 RespName <- 'deer'
 # set directory for all model outputs
-# setwd('/Users/hamn0008/Library/CloudStorage/OneDrive-Flinders/Documents/PhD/R project/Deer SDM/Outputs/SA Deer SDM') 
-setwd('/Users/hamn0008/Documents/Local_R/DeerSDM_local/outputs')
+setwd(OUT_SA)
 
 ######
 # format BIOMOD data
@@ -423,6 +419,9 @@ user.GLM <- list('_allData_allRun' = list(type = 'quadratic',
                                           family = 'binomial',
                                           control = glm.control(epsilon = 1e-08, maxit = 1000, trace = FALSE)))
 
+# AS FITTED: the GAMs in the statewide model contain no smooth terms, so every
+# predictor entered linearly. The smoothing settings below did not take effect
+# as smooths in the fitted models.
 user.GAM.mgcv_fast <- list('_allData_allRun' = list(type = 's_smoother',   # thin-plate splines per predictor
                                           k = 4,                 # basis size per predictor (fast/stable)
                                           interaction.level = 1, # additive only
@@ -432,8 +431,7 @@ user.GAM.mgcv_fast <- list('_allData_allRun' = list(type = 's_smoother',   # thi
                                           select = TRUE,         # allow dropping unhelpful terms
                                           gamma = 1.4 ))           # extra penalty reduces overfit
 
-# maxent.path <- "/Users/hamn0008/OneDrive - Flinders/Documents/PhD/R project/Data/maxent"
-maxent.dir <- "/Users/hamn0008/Documents/Local_R/DeerSDM_local/outputs/maxent" 
+maxent.dir <- MAXENT_DIR 
 stopifnot(file.exists(file.path(maxent.dir, 'maxent.jar')))
 
 user.MAXENT <- list('_allData_allRun' = list(path_to_maxent.jar = maxent.dir,
@@ -518,7 +516,7 @@ library(ggplot2)
 library(stringr)
 
 # Outputs folder 
-out_dir <- "/Users/hamn0008/Documents/Local_R/DeerSDM_local/biomod_reports"
+out_dir <- file.path(OUT_SA, "reports")
 if (!dir.exists(out_dir)) dir.create(out_dir, recursive = TRUE)
 
 # Inputs 
@@ -691,7 +689,7 @@ rank_sensitivity_first # ...EMmedianByROC...
 plot(myBiomodEnsembleProj$deer_EMwmeanByTSS_mergedData_mergedRun_mergedAlgo)
 plot(SAshp, add=T)
 
-setwd('/Users/hamn0008/Documents/Local_R/DeerSDM_local/outputs') # local option to avoid cloud dramas
+setwd(OUT_SA) # local option to avoid cloud dramas
 writeRaster(myBiomodEnsembleProj$deer_EMwmeanByTSS_mergedData_mergedRun_mergedAlgo,
             "EMwmean_By_TSS_balanced.tif", overwrite=T)
 
@@ -715,7 +713,7 @@ plot(myBiomodEnsembleProj$deer_EMwmeanByROC_mergedData_mergedRun_mergedAlgo)
 plot(SAshp, add=T)
 
 
-setwd('/Users/hamn0008/Documents/Local_R/DeerSDM_local/outputs') # local option to avoid cloud dramas
+setwd(OUT_SA) # local option to avoid cloud dramas
 writeRaster(myBiomodEnsembleProj$deer_EMwmeanByROC_mergedData_mergedRun_mergedAlgo,
             "EMwmean_By_ROC_sensitive.tif", overwrite=T)
 

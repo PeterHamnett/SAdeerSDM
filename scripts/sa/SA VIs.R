@@ -5,13 +5,15 @@
 
 # to bypass rerunning the ensemble, you can load the saved ensemble object and extract VI directly.
 
-#load("/Users/hamn0008/Documents/Local_R/DeerSDM_local/outputs/deer/deer.Ensemble.models.out.VI.RData")
 #vi_em <- get_variables_importance(BiomodEM_vi)
 
 
 rm(list = ls()); gc()
+source("scripts/config.R")
 library(biomod2)
-setwd("/Users/hamn0008/Documents/Local_R/DeerSDM_local/outputs")
+setwd(OUT_SA)
+out_dir <- file.path(OUT_SA, "reports")
+dir.create(out_dir, showWarnings = FALSE)
 
 # ---- load original models.out object ----
 nm <- load("deer/deer.AllModels.models.out")
@@ -138,6 +140,15 @@ for (mp in maxent_model_files) {
 mods.use <- get_built_models(bm_mod)
 length(mods.use)
 
+# ---- variable importance of the individual (base) models ----
+library(dplyr)
+vi_df <- get_variables_importance(bm_mod)
+
+# average the permutation replicates within each model-variable combination
+vi_by_model <- vi_df %>%
+  group_by(full.name, PA, run, algo, expl.var) %>%
+  summarise(VI = mean(var.imp, na.rm = TRUE), .groups = "drop")
+
 # ---- ensemble rerun with VI ----
 BiomodEM_vi <- BIOMOD_EnsembleModeling(
   bm.mod               = bm_mod,
@@ -252,24 +263,24 @@ vi_combined %>% arrange(algo, desc(mean_VI)) %>% print(n = 200)
 # 1) Save updated BIOMOD.models.out object (the patched one you used)
 save(
   bm_mod,
-  file = "/Users/hamn0008/Documents/Local_R/DeerSDM_local/outputs/deer/deer.AllModels.models.out.patched.RData"
+  file = file.path(OUT_SA, "deer", "deer.AllModels.models.out.patched.RData")
 )
 
 # 2) Save ensemble object with true ensemble VI
 save(
   BiomodEM_vi,
-  file = "/Users/hamn0008/Documents/Local_R/DeerSDM_local/outputs/deer/deer.Ensemble.models.out.VI.RData"
+  file = file.path(OUT_SA, "deer", "deer.Ensemble.models.out.VI.RData")
 )
 
 # 3) Save extracted VI tables too for redundancy.
 write.csv(
   vi_em,
-  "/Users/hamn0008/Documents/Local_R/DeerSDM_local/biomod_reports/SA_deer_ensemble_VI_raw.csv",
+  file.path(out_dir, "SA_deer_ensemble_VI_raw.csv"),
   row.names = FALSE
 )
 
 writeLines(capture.output(sessionInfo()),
-           "/Users/hamn0008/Documents/Local_R/DeerSDM_local/biomod_reports/SA_sessionInfo.txt")
+           file.path(out_dir, "SA_sessionInfo.txt"))
 
 ### produce VI plots
 library(dplyr)

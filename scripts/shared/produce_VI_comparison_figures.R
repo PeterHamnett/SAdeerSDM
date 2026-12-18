@@ -3,6 +3,7 @@ library(dplyr)
 library(ggplot2)
 library(patchwork)
 library(ragg)
+source("scripts/config.R")
 
 # ggsave() wrapper that always renders through ragg::agg_png. The session
 # locale here is "C" (ASCII-only), so R's default graphics device mangles
@@ -15,10 +16,10 @@ save_plot <- function(filename, plot, ...) {
 # ============================================================
 # Load merged VI data
 # ============================================================
-vi_all <- read_csv("/Users/hamn0008/Documents/Local_R/Outputs_for_analysis/All_model_VI.csv")
+vi_all <- read_csv(file.path(RESULTS_VI, "All_model_VI.csv"))
 
 extent_names <- c(A = "SA", B = "LC", C = "GAHFNY")
-out_dir <- "/Users/hamn0008/Documents/Local_R/Outputs_for_analysis"
+out_dir <- FIG_DIR
 si_dir  <- file.path(out_dir, "SI")
 dir.create(si_dir, showWarnings = FALSE)
 

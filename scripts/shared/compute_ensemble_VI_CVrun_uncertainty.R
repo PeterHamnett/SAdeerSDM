@@ -20,15 +20,16 @@ library(biomod2)
 library(dplyr)
 library(readr)
 library(tidyr)
+source("scripts/config.R")
 
 ALGOS <- c("GAM", "GBM", "GLM", "MAXENT", "RF")
-EVAL_DIR <- "/Users/hamn0008/Documents/Local_R/Outputs_for_analysis/Model evaluations"
-OUT_CSV  <- "/Users/hamn0008/Documents/Local_R/Outputs_for_analysis/Ensemble_VI_CVrun_by_model.csv"
+EVAL_DIR <- RESULTS_EVAL
+OUT_CSV  <- file.path(RESULTS_VI, "Ensemble_VI_CVrun_by_model.csv")
 
 # Pretty variable labels - reuse the mapping already established in
 # All_model_VI.csv rather than redefining one here.
 label_map <- read_csv(
-  "/Users/hamn0008/Documents/Local_R/Outputs_for_analysis/All_model_VI.csv",
+  file.path(RESULTS_VI, "All_model_VI.csv"),
   show_col_types = FALSE
 ) %>%
   distinct(model_extent, expl.var, expl.var.full)
@@ -92,7 +93,7 @@ compute_ensemble_vi_cvrun <- function(bm_mod, weights, algos = ALGOS) {
 run_model_A <- function() {
   owd <- getwd()
   on.exit(setwd(owd))
-  setwd("/Users/hamn0008/Documents/Local_R/DeerSDM_local/outputs")
+  setwd(OUT_SA)
   load("deer/deer.AllModels.models.out.patched.RData")  # loads bm_mod
   w <- get_algo_weights(file.path(EVAL_DIR, "SA_algos_evaluation.csv"), ALGOS)
   compute_ensemble_vi_cvrun(bm_mod, w) %>% mutate(model_extent = "A")
@@ -110,11 +111,11 @@ run_model_extent <- function(models_out_path, eval_path, extent_code) {
 
 res_A <- run_model_A()
 res_B <- run_model_extent(
-  "/Users/hamn0008/Documents/Local_R/DeerSDM_local_regional/LimestoneCoast/outputs/deer/deer.AllModels.models.out",
+  file.path(OUT_LC, "deer", "deer.AllModels.models.out"),
   file.path(EVAL_DIR, "LC_algos_evaluation.csv"), "B"
 )
 res_C <- run_model_extent(
-  "/Users/hamn0008/Documents/Local_R/DeerSDM_local_regional/MtLoftyRanges/outputs/deer/deer.AllModels.models.out",
+  file.path(OUT_MLR, "deer", "deer.AllModels.models.out"),
   file.path(EVAL_DIR, "MLR_algos_evaluation.csv"), "C"
 )
 

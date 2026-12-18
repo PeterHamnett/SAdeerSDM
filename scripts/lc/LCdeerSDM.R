@@ -3,15 +3,11 @@
 # rater, these regional SDMs focus on woodland cover, terrain ruggedness and distance to deer farms.
 
 rm(list = ls())
+source("scripts/config.R")
 gc()
 
-if (!requireNamespace("mgcv", quietly = TRUE)) install.packages("mgcv")
 
 # libraries
-install.packages(c("gam", "xgboost","mda"))
-install.packages("sf", type = "binary")
-install.packages("terra", type = "binary")
-install.packages("R.utils")
 
 library(terra)
 library(predicts)
@@ -41,7 +37,7 @@ library(stringr)
 
 getwd()
 
-setwd('/Users/hamn0008/Documents/Local_R/DeerSDM_local_regional/GIS')
+setwd(DATA_REG)
 
 ## Import deer presence records
 datOrig <- read.csv("AllDeerPresence.csv", sep=",", header=T) # this is the most recent consolidated list of deer presence records to Feb 2026
@@ -347,7 +343,7 @@ deerPresOnlyXY <- pres.dat[, c('lon', 'lat')]
 # studied species
 RespName <- 'deer'
 # set directory for all model outputs
-setwd('/Users/hamn0008/Documents/Local_R/DeerSDM_local_regional/LimestoneCoast/outputs')
+setwd(OUT_LC)
 
 par(mfrow=c(1,1))
 
@@ -397,6 +393,9 @@ user.GLM <- list('_allData_allRun' = list(type = 'quadratic',
                                           family = 'binomial',
                                           control = glm.control(epsilon = 1e-08, maxit = 1000, trace = FALSE)))
 
+# AS FITTED: these settings are filed under GAM.binary.mgcv.bam (below), so they
+# were not applied to the GAMs that were run. Those used the mgcv defaults:
+# s() smooths, k = 10, UBRE smoothness selection, gamma = 1, select = FALSE.
 user.GAM.mgcv_fast <- list('_allData_allRun' = list(type = 's_smoother',   # thin-plate splines per predictor
                                                     k = 4,                 # basis size per predictor (fast/stable)
                                                     interaction.level = 1, # additive only
@@ -407,7 +406,7 @@ user.GAM.mgcv_fast <- list('_allData_allRun' = list(type = 's_smoother',   # thi
                                                     gamma = 1.4 ))           # extra penalty reduces overfit
 
 
-maxent.dir <- "/Users/hamn0008/Documents/Local_R/DeerSDM_local_regional/LimestoneCoast/outputs/maxent" 
+maxent.dir <- MAXENT_DIR 
 stopifnot(file.exists(file.path(maxent.dir, 'maxent.jar')))
 
 user.MAXENT <- list('_allData_allRun' = list(path_to_maxent.jar = maxent.dir,
@@ -484,7 +483,7 @@ get_built_models(lc_BiomodModelOut)
 #create Variable Importance Plots and response plots for individual models
 
 # Outputs folder 
-out_dir <- "/Users/hamn0008/Documents/Local_R/DeerSDM_local_regional/LimestoneCoast"
+out_dir <- file.path(OUT_LC, "reports")
 if (!dir.exists(out_dir)) dir.create(out_dir, recursive = TRUE)
 
 # Inputs 
@@ -649,7 +648,7 @@ rank_sensitivity_first
 plot(myBiomodEnsembleProj$deer_EMwmeanByTSS_mergedData_mergedRun_mergedAlgo)
 plot(lc_shp, add=T)
 
-setwd('/Users/hamn0008/Documents/Local_R/DeerSDM_local_regional/LimestoneCoast/outputs') # use local storage to avoid cloud dramas
+setwd(OUT_LC) # use local storage to avoid cloud dramas
 writeRaster(myBiomodEnsembleProj$deer_EMwmeanByTSS_mergedData_mergedRun_mergedAlgo,
             "EMwmean_by_TSS_balanced.tif", overwrite=T)
 
@@ -660,7 +659,7 @@ plot(myBiomodEnsembleProj$deer_EMwmeanByTSS_mergedData_mergedRun_mergedAlgo)
 plot(lc_shp, add=T)
 
 
-setwd('/Users/hamn0008/Documents/Local_R/DeerSDM_local_regional/LimestoneCoast/outputs') # local option to avoid cloud dramas
+setwd(OUT_LC) # local option to avoid cloud dramas
 writeRaster(myBiomodEnsembleProj$deer_EMwmeanByAUCroc_mergedData_mergedRun_mergedAlgo,
             "EM_wmean_By_ROC_sensitive.tif", overwrite=T)
 
@@ -711,14 +710,14 @@ ggplot(rc_plot$tab, aes(x = expl.val, y = pred.val, colour = pred.name)) +
 # Response curves for EMcaByTSS
 rc_ca <- bm_PlotResponseCurves(
   bm.out        = lc_BiomodEM,
-  models.chosen = "deer_EMwmenaByTSS_mergedData_mergedRun_mergedAlgo",
+  models.chosen = "deer_EMwmeanByTSS_mergedData_mergedRun_mergedAlgo",
   fixed.var     = "mean",
   do.plot       = TRUE
 )
 
 # export as png
 ggsave(
-  filename = "/Users/hamn0008/Documents/Local_R/DeerSDM_local_regional/LimestoneCoast/outputs/deer/rc_ca.png",
+  filename = file.path(OUT_LC, "deer", "rc_ca.png"),
   plot     = rc_ca$plot,
   width    = 10,
   height   = 8,
@@ -736,7 +735,7 @@ rc_wm <- bm_PlotResponseCurves(
 
 # export as png
 ggsave(
-  filename = "/Users/hamn0008/Documents/Local_R/DeerSDM_local_regional/LimestoneCoast/outputs/deer/rc_wm.png",
+  filename = file.path(OUT_LC, "deer", "rc_wm.png"),
   plot     = rc_wm$plot,
   width    = 10,
   height   = 8,
