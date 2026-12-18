@@ -3,7 +3,7 @@ This repositiory contains scripts for Species Distribution Models to predict fer
 
 The species distribution models were created using BIOMOD2 package in R, using presence only deer records from deer control and opportunistic sightings, and randomly generated pseudo-absences.
 
-A range of biophysical predictors were tested including climatic (precipitation, precitpitation seasonality, max and min temp), topographic (elevation and terrain ruggedness), soil characteristics (% nitrogen and phosphorus, % bare soil, Prescott soil moisture index), proportion of woodland area within 1.25km of the target cell, distnace to woodland, and distance to registered deer farms.
+A range of biophysical predictors were tested including climatic (precipitation, precitpitation seasonality, max and min temp), topographic (elevation and terrain ruggedness), soil characteristics (% nitrogen and phosphorus, % bare soil, Prescott soil moisture index), proportion of woodland area within 1.25km of the target cell, distance to woodland, and distance to registered deer farms.
 
 The models use a variety of statistical models (RF, Maxtent, GLM, GAM (BAM), GBM) to examine the strength of relationship between deer presence and underlying biophysical factors, thereby identifying which factors are the strongest predictors for deer presence.
 
